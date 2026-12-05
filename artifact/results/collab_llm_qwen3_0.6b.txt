@@ -1,0 +1,9 @@
+CONFIG,provider=ollama,model=qwen3:0.6b
+WF1,mapreduce_triage,agents=5,recall=3/3,priority_ok=1,wall_ms=110704.86,in_tok=363,out_tok=1478,tok_per_s=13.35,preview=The highest-severity subsystem is **storage**. The top action is
+WF2,C1,pass1=1,pass_repair=1,rounds=1,wall_ms=31756.19,in_tok=50,out_tok=440,last_err=none
+WF2,C2,pass1=1,pass_repair=1,rounds=1,wall_ms=27248.54,in_tok=51,out_tok=392,last_err=none
+WF2_SUMMARY,pass1=2/2,pass_repair=2/2,total_ms=59004.74,total_in=101,total_out=832
+WF3,TK1,urgency_ok=0,budget_ok=0,wall_ms=38382.59,in_tok=147,out_tok=496,action="Verify TLS certificate rotation before service deployment to en
+WF3,TK2,urgency_ok=1,budget_ok=1,wall_ms=24030.88,in_tok=123,out_tok=417,action=Fix the typo in README.md from 'agnetos' to 'agentos'.
+WF3,TK3,urgency_ok=1,budget_ok=1,wall_ms=21948.35,in_tok=120,out_tok=391,action=Propose to implement a memory optimization strategy to reduce su
+WF3_SUMMARY,urgency_ok=2/3,budget_ok=2/3,mean_ms=28120.61,total_in=390,total_out=1304

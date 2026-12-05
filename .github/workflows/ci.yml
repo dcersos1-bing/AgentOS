@@ -1,0 +1,46 @@
+name: AgentOS CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev clang
+      - name: Build & Unit Tests (asm backend)
+        run: make clean && make test CC=${{ matrix.cc }}
+      - name: Build & Unit Tests (ucontext fallback)
+        run: make clean && make test CC=${{ matrix.cc }} CFLAGS="-O2 -g -DAGENTOS_BACKEND_UCONTEXT=1"
+      - name: AddressSanitizer + LeakSanitizer
+        run: make asan CC=${{ matrix.cc }}
+      - name: UndefinedBehaviorSanitizer
+        run: make ubsan CC=${{ matrix.cc }}
+      - name: Hardened Build
+        run: make hardened CC=${{ matrix.cc }}
+      - name: ThreadSanitizer (pthread backend)
+        run: make tsan CC=${{ matrix.cc }}
+      - name: Fuzz Smoke
+        run: make clean && make fuzz-smoke CC=${{ matrix.cc }}
+      - name: Soak Test
+        run: make clean && AGENTOS_SOAK_ROUNDS=25 make soak CC=${{ matrix.cc }}
+      - name: No-Meter Benchmark Build
+        run: make bench-nometer CC=${{ matrix.cc }}
+      - name: Real-LLM libcurl Build
+        run: make real-llm USE_LIBCURL=1 CC=${{ matrix.cc }}
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & Unit Tests (pthread backend)
+        run: make clean && make test CC=clang CFLAGS="-O2 -g -DAGENTOS_BACKEND_PTHREAD=1"
+      - name: Soak Test (pthread backend)
+        run: make clean && make soak CC=clang CFLAGS="-O2 -g -DAGENTOS_BACKEND_PTHREAD=1"

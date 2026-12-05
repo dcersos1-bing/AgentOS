@@ -1,0 +1,2 @@
+benchmark,agents,loops,scheduler
+sched_latency,100,20,fifo

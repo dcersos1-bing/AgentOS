@@ -1,0 +1,10 @@
+CONFIG,provider=ollama,model=qwen3:0.6b
+EVAL1,nonblocking_1thread,rc=ok,llm_ms=14732.84,workers_ms=86.38,workers_done_before_llm=4/4,in_tok=24,out_tok=244,tok_per_s=16.56
+EVAL2,T1,arithmetic,pass=1,wall_ms=32250.68,in_tok=29,out_tok=514,expected=408,preview=408
+EVAL2,T2,arithmetic,pass=1,wall_ms=26979.54,in_tok=35,out_tok=394,expected=31,preview=(144 / 12) + 19 = 12 + 19 = 31  The integer result is $\boxed{31
+EVAL2,T3,classification,pass=1,wall_ms=11617.54,in_tok=40,out_tok=168,expected=POSITIVE,preview=POSITIVE
+EVAL2,T4,classification,pass=1,wall_ms=10838.50,in_tok=35,out_tok=159,expected=BUG,preview=BUG
+EVAL2,T5,systems,pass=1,wall_ms=8690.49,in_tok=31,out_tok=125,expected=stdlib.h,preview=<stdlib.h>
+EVAL2,T6,systems,pass=1,wall_ms=9270.83,in_tok=33,out_tok=132,expected=fork,preview=fork()
+EVAL2_SUMMARY,passed=6/6,total_ms=99647.59,mean_ms=16607.93,total_in=203,total_out=1492,tok_per_s=14.97
+EVAL3,inflight_cancel,llm_rc=cancelled,cancel_ack_ms=1.09,total_ms=251.27

@@ -1,0 +1,2 @@
+benchmark,senders,messages
+mailbox_contention,16,1000
